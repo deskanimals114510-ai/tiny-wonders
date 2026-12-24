@@ -1752,3 +1752,6 @@ ul.checklist strong, ul.checklist--danger strong { color: var(--ink); }
 .article-summary ul { margin: 0; padding-left: 1.2em; }
 .article-summary li { margin: 0.25em 0; line-height: 1.8; }
 .article-summary a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* 本文中のクラスなしリンク。色の指定がなく、ダーク表示で既定の青が読めなかった(2026-12-25) */
+.article-card a:not([class]), .site-footer p a:not([class]) { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 0.18em; }

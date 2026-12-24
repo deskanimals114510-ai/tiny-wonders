@@ -284,7 +284,7 @@
   </url>
   <url>
     <loc>https://deskanimals114510-ai.github.io/tiny-wonders/kurashi/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -513,6 +513,12 @@
   <url>
     <loc>https://deskanimals114510-ai.github.io/tiny-wonders/kurashi/neko-namae-set.html</loc>
     <lastmod>2026-11-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://deskanimals114510-ai.github.io/tiny-wonders/kurashi/pet-namae-3biki.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
