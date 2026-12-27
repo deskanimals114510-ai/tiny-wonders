@@ -545,6 +545,8 @@ body {
   border: 1px solid var(--accent);
 }
 .link-btn-secondary:hover { background: var(--accent-tint); }
+/* 縦に続くAmazonのボタンがくっつかないように */
+.link-btn-secondary[href*="amazon.co.jp"] { margin: 4px 0; }
 
 .site-footer {
   margin-top: 32px;
