@@ -307,7 +307,7 @@ body {
   gap: 8px;
   justify-content: center;
   background: var(--paper);
-  padding: 12px 56px 18px 0;
+  padding: 12px 56px 18px;
   margin: 0 0 8px;
   border-bottom: 1px solid var(--line);
 }
@@ -329,7 +329,14 @@ body {
 }
 .portal-nav a:hover { border-color: var(--accent); background: var(--accent-tint); }
 
-.portal-section { margin: 40px 0; scroll-margin-top: 74px; }
+/* スマホでは帯が3〜6段になり、画面をふさいで見出しも隠すので固定しない(2026-12-30) */
+@media (max-width: 1000px) {
+  .portal-nav { position: static; padding: 12px 0 18px; }
+}
+.portal-section { margin: 40px 0; scroll-margin-top: 20px; }
+@media (min-width: 1001px) {
+  .portal-section { scroll-margin-top: 140px; }
+}
 .portal-section:first-of-type { margin-top: 28px; }
 .portal-section:last-of-type { margin-bottom: 0; }
 .portal-section-title {
@@ -689,6 +696,7 @@ body {
   color: var(--ink-soft);
 }
 .field input[type="number"],
+.field input[type="text"],
 .field select {
   font-family: "Zen Maru Gothic", sans-serif;
   font-size: 1rem;
@@ -699,6 +707,7 @@ body {
   color: var(--ink);
 }
 .field input[type="number"]:focus,
+.field input[type="text"]:focus,
 .field select:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -1125,6 +1134,16 @@ p.article-lead {
   font-style: italic;
 }
 
+/* 英語の要約。日本語の本題を先に読めるよう、記事の末尾に置く(2026-12-30) */
+.article-card p.article-en {
+  margin: 28px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
 .trivia-box {
   margin-top: 24px;
   padding: 16px 18px;
@@ -1394,6 +1413,16 @@ button:focus-visible {
 .lookup-table--left td:first-child { min-width: 130px; }
 .lookup-table--left th:nth-child(2),
 .lookup-table--left td:nth-child(2) { min-width: 100px; }
+/* 3列の準備リスト。スマホでも横に動かさずに全部見える幅にする(2026-12-30) */
+.lookup-table--fit { min-width: 0; }
+.lookup-table--fit th:first-child,
+.lookup-table--fit td:first-child { min-width: 0; width: 23%; }
+.lookup-table--fit th:nth-child(2),
+.lookup-table--fit td:nth-child(2) { min-width: 0; width: 31%; }
+@media (max-width: 640px) {
+  .lookup-table--fit th,
+  .lookup-table--fit td { padding: 8px 7px; }
+}
 
 /* ---- 都道府県タイルマップ(犬密度ランキング記事専用) ---- */
 .mitsudo-map-wrap {
