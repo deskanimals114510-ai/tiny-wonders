@@ -23,8 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style-v2.css">
 <script defer src="../analytics.js"></script>
 <script defer src="../reading-time.js"></script>
 <script>
@@ -123,14 +123,14 @@
 
   <main data-pagefind-body class="tool-main" id="main-content">
     <article class="article-card article-card--kurashi">
-      <img class="article-illustration" src="../images/kurashi-usagi-tokucho.jpg" alt="牧草をかじるうさぎと、その耳・目・歯に注目したイラスト" width="800" height="600">
+      <img class="article-illustration" src="../images/kurashi-usagi-tokucho.jpg" srcset="../images/kurashi-usagi-tokucho-s.webp 480w, ../images/kurashi-usagi-tokucho.webp 800w" sizes="(max-width:759px) calc(100vw - 40px), 380px" alt="牧草をかじるうさぎと、その耳・目・歯に注目したイラスト" width="800" height="600">
 
       <p class="article-lead">
         <span class="lead-ja">うさぎの体には、犬や猫とはまったく違う「しくみ」がいくつもあります。一生伸び続ける歯、暑さに弱い体、驚くほど広い視野——それぞれの特徴を知っておくと、毎日のお世話で「なぜこれが大事なのか」が腑に落ちるようになります。</span>
       </p>
 
       <div class="diagram-wrap" role="img" aria-label="うさぎの体の特徴を示した図解。耳は体温調節と集音、目はほぼ360度の視野、歯は一生伸び続ける常生歯であることを示す。">
-        <svg viewBox="0 0 640 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 522 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="300" cy="290" rx="115" ry="75" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <ellipse cx="205" cy="215" rx="58" ry="52" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <path d="M175 175 C160 90, 175 55, 195 55 C205 90, 200 150, 195 178 Z" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
@@ -139,18 +139,23 @@
           <rect x="150" y="232" width="14" height="12" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
           <line x1="195" y1="65" x2="470" y2="65" stroke="var(--kurashi)" stroke-width="2"/>
           <circle cx="195" cy="65" r="4" fill="var(--kurashi)"/>
-          <text x="478" y="60" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--kurashi)">耳</text>
-          <text x="478" y="80" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">体温調節+集音</text>
+          <circle cx="498" cy="64" r="20" fill="var(--kurashi)"/>
+          <text x="498" y="73" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">1</text>
           <line x1="185" y1="208" x2="470" y2="175" stroke="var(--kurashi)" stroke-width="2"/>
           <circle cx="185" cy="208" r="4" fill="var(--kurashi)"/>
-          <text x="478" y="170" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--kurashi)">目</text>
-          <text x="478" y="190" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">ほぼ360度の視野</text>
+          <circle cx="498" cy="174" r="20" fill="var(--kurashi)"/>
+          <text x="498" y="183" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">2</text>
           <line x1="157" y1="238" x2="470" y2="290" stroke="var(--kurashi)" stroke-width="2"/>
           <circle cx="157" cy="238" r="4" fill="var(--kurashi)"/>
-          <text x="478" y="285" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--kurashi)">歯</text>
-          <text x="478" y="305" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">一生伸び続ける常生歯</text>
+          <circle cx="498" cy="289" r="20" fill="var(--kurashi)"/>
+          <text x="498" y="298" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">3</text>
         </svg>
       </div>
+      <ol class="diagram-legend">
+        <li><strong>耳</strong>: 体温調節+集音</li>
+        <li><strong>目</strong>: ほぼ360度の視野</li>
+        <li><strong>歯</strong>: 一生伸び続ける常生歯</li>
+      </ol>
 
 
       <h2><span class="h2-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="16.2" rx="5" ry="4"/><ellipse cx="5.8" cy="9.2" rx="2" ry="2.6"/><ellipse cx="10.8" cy="6.3" rx="2" ry="2.6"/><ellipse cx="16.4" cy="7.2" rx="2" ry="2.6"/><ellipse cx="19.2" cy="12" rx="1.8" ry="2.3"/></svg></span>歯は一生伸び続ける:だから牧草が「歯のやすり」になる</h2>

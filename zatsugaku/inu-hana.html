@@ -23,8 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style-v2.css">
 <script defer src="../analytics.js"></script>
 <script defer src="../reading-time.js"></script>
 <script>
@@ -123,7 +123,7 @@
 
   <main data-pagefind-body class="tool-main" id="main-content">
     <article class="article-card">
-      <img class="article-illustration" src="../images/zatsugaku-inu-hana.jpg" alt="鼻を高く上げてにおいを嗅ぐ犬のイラスト" width="800" height="600">
+      <img class="article-illustration" src="../images/zatsugaku-inu-hana.jpg" srcset="../images/zatsugaku-inu-hana-s.webp 480w, ../images/zatsugaku-inu-hana.webp 800w" sizes="(max-width:759px) calc(100vw - 40px), 380px" alt="鼻を高く上げてにおいを嗅ぐ犬のイラスト" width="800" height="600">
 
       <p class="article-lead">
         <span class="lead-ja">犬の鼻には人間よりもはるかに多くの嗅覚受容体があり、鼻の構造そのものがにおいを効率よく捉えるようにできています。それが「数千万倍」ともいわれる嗅覚の差を生んでいます。</span>
@@ -138,21 +138,25 @@
       </div>
 
       <div class="diagram-wrap" role="img" aria-label="犬の鼻のしくみを示した図解。嗅覚受容体細胞が2億個以上(人間は約500万個)あること、呼吸の通り道とにおいを分析する通り道が分かれていることを示す。">
-        <svg viewBox="0 0 640 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 549 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
           <path d="M130 250 C120 190 150 140 210 130 C280 118 340 140 380 175 C410 200 420 230 405 250 C395 262 375 258 365 245 C345 270 300 280 250 278 C190 276 145 268 130 250 Z" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <ellipse cx="393" cy="216" rx="24" ry="28" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <path d="M398 206 C409 211 409 223 398 228" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
           <circle cx="205" cy="185" r="6" fill="var(--ink)"/>
           <line x1="400" y1="212" x2="500" y2="130" stroke="var(--zatsugaku)" stroke-width="2"/>
           <circle cx="400" cy="212" r="4" fill="var(--zatsugaku)"/>
-          <text x="505" y="125" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zatsugaku)">嗅覚受容体</text>
-          <text x="505" y="145" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">2億個以上(人間は約500万個)</text>
+          <circle cx="525" cy="129" r="20" fill="var(--zatsugaku)"/>
+          <text x="525" y="138" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">1</text>
           <line x1="400" y1="222" x2="500" y2="290" stroke="var(--zatsugaku)" stroke-width="2"/>
           <circle cx="400" cy="222" r="4" fill="var(--zatsugaku)"/>
-          <text x="505" y="295" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zatsugaku)">鼻腔の構造</text>
-          <text x="505" y="315" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">呼吸とにおい分析の通り道が分離</text>
+          <circle cx="525" cy="299" r="20" fill="var(--zatsugaku)"/>
+          <text x="525" y="308" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">2</text>
         </svg>
       </div>
+      <ol class="diagram-legend">
+        <li><strong>嗅覚受容体</strong>: 2億個以上(人間は約500万個)</li>
+        <li><strong>鼻腔の構造</strong>: 呼吸とにおい分析の通り道が分離</li>
+      </ol>
 
       <div class="diag-aside">
         <p>🔍 ちょっと寄り道:動物同士に相性があるように、人同士にも相性があります。気になった方は<a href="https://deskanimals114510-ai.github.io/aisho-shindan/" target="_blank" rel="noopener">相性診断</a>を試してみてください。</p>

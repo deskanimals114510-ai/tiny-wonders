@@ -23,8 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style-v2.css">
 <script defer src="../analytics.js"></script>
 <script defer src="../reading-time.js"></script>
 <script>
@@ -123,7 +123,7 @@
 
   <main data-pagefind-body class="tool-main" id="main-content">
     <article class="article-card article-card--zannen">
-      <img class="article-illustration" src="../images/zannen-fukurou.jpg" alt="夜の森の枝で首をひねって振り返るフクロウのイラスト" width="800" height="600">
+      <img class="article-illustration" src="../images/zannen-fukurou.jpg" srcset="../images/zannen-fukurou-s.webp 480w, ../images/zannen-fukurou.webp 800w" sizes="(max-width:759px) calc(100vw - 40px), 380px" alt="夜の森の枝で首をひねって振り返るフクロウのイラスト" width="800" height="600">
 
       <p class="article-lead">
         <span class="lead-ja">目玉がまったく動かせない、という弱点を首の可動域だけで押し切った力技の「ざんねん」設計。</span>
@@ -138,7 +138,7 @@
       </div>
 
       <div class="diagram-wrap" role="img" aria-label="フクロウの首の回転域を示した図解。目は筒型で頭に固定されて動かせないため、首を最大270度回転させて視線を確保する。">
-        <svg viewBox="0 0 640 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 532 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="320" cy="300" rx="95" ry="75" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <circle cx="320" cy="215" r="20" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <circle cx="320" cy="150" r="52" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
@@ -147,22 +147,27 @@
           <path d="M320,85 A65,65 0 1 1 255,150" fill="none" stroke="var(--zannen)" stroke-width="2" stroke-dasharray="5 4"/>
           <line x1="320" y1="150" x2="320" y2="88" stroke="var(--ink)" stroke-width="1.5"/>
           <line x1="320" y1="150" x2="258" y2="150" stroke="var(--zannen)" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="330" y="78" font-family="'Zen Maru Gothic', sans-serif" font-size="12" fill="var(--ink-soft)">0度(正面)</text>
-          <text x="150" y="145" font-family="'Zen Maru Gothic', sans-serif" font-size="15" font-weight="700" fill="var(--zannen)">270度</text>
+          <text x="330" y="78" font-family="'Noto Sans JP', sans-serif" font-size="22" fill="var(--ink-soft)">0度(正面)</text>
+          <text x="150" y="145" font-family="'Noto Sans JP', sans-serif" font-size="24" font-weight="700" fill="var(--zannen)">270度</text>
           <line x1="303" y1="140" x2="480" y2="70" stroke="var(--zannen)" stroke-width="2"/>
           <circle cx="303" cy="140" r="4" fill="var(--zannen)"/>
-          <text x="488" y="65" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zannen)">目</text>
-          <text x="488" y="85" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">筒型で固定、動かない</text>
+          <circle cx="508" cy="69" r="20" fill="var(--zannen)"/>
+          <text x="508" y="78" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">1</text>
           <line x1="320" y1="215" x2="480" y2="205" stroke="var(--zannen)" stroke-width="2"/>
           <circle cx="320" cy="215" r="4" fill="var(--zannen)"/>
-          <text x="488" y="200" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zannen)">頸椎</text>
-          <text x="488" y="220" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">14個(人間の2倍)</text>
+          <circle cx="508" cy="204" r="20" fill="var(--zannen)"/>
+          <text x="508" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">2</text>
           <line x1="340" y1="235" x2="480" y2="330" stroke="var(--zannen)" stroke-width="2"/>
           <circle cx="340" cy="235" r="4" fill="var(--zannen)"/>
-          <text x="488" y="325" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zannen)">血管</text>
-          <text x="488" y="345" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">血流を保つ特殊なしくみ</text>
+          <circle cx="508" cy="329" r="20" fill="var(--zannen)"/>
+          <text x="508" y="338" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">3</text>
         </svg>
       </div>
+      <ol class="diagram-legend">
+        <li><strong>目</strong>: 筒型で固定、動かない</li>
+        <li><strong>頸椎</strong>: 14個(人間の2倍)</li>
+        <li><strong>血管</strong>: 血流を保つ特殊なしくみ</li>
+      </ol>
 
       <div class="diag-aside">
         <p>🔍 ちょっと寄り道:生まれ持った気質という意味では、人にも生年月日から占う視点があります。気になった方は<a href="https://kokuyou-sensei.github.io/" target="_blank" rel="noopener">黒曜診断</a>を覗いてみてください。</p>

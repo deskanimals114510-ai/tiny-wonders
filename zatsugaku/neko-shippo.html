@@ -23,8 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style-v2.css">
 <script defer src="../analytics.js"></script>
 <script defer src="../reading-time.js"></script>
 <script>
@@ -123,7 +123,7 @@
 
   <main data-pagefind-body class="tool-main" id="main-content">
     <article class="article-card">
-      <img class="article-illustration" src="../images/zatsugaku-neko-shippo.jpg" alt="しっぽの形で気持ちを示す猫のイラスト" width="800" height="600">
+      <img class="article-illustration" src="../images/zatsugaku-neko-shippo.jpg" srcset="../images/zatsugaku-neko-shippo-s.webp 480w, ../images/zatsugaku-neko-shippo.webp 800w" sizes="(max-width:759px) calc(100vw - 40px), 380px" alt="しっぽの形で気持ちを示す猫のイラスト" width="800" height="600">
 
       <p class="article-lead">
         <span class="lead-ja">猫は表情よりしっぽで気持ちを語る動物。動きの違いを知ると、いつもの「にゃー」がもっと楽しくなります。</span>
@@ -138,7 +138,7 @@
       </div>
 
       <div class="diagram-wrap" role="img" aria-label="猫のしっぽの動きと気持ちを示した図解。しっぽをピンと立てると「うれしい・こんにちは」、ふくらませると「警戒・怖い」、体に巻きつけると「くつろいでいる」ことを示す。">
-        <svg viewBox="0 0 640 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 522 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="255" cy="300" rx="95" ry="65" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <circle cx="188" cy="215" r="50" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <path d="M153 180 L143 130 L183 165 Z" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
@@ -147,18 +147,23 @@
           <path d="M325 320 C 385 300 400 240 365 195 C 345 168 320 168 315 190" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
           <line x1="315" y1="190" x2="470" y2="75" stroke="var(--zatsugaku)" stroke-width="2"/>
           <circle cx="315" cy="190" r="4" fill="var(--zatsugaku)"/>
-          <text x="478" y="70" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zatsugaku)">ピンと立てる</text>
-          <text x="478" y="90" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">うれしい・こんにちは</text>
+          <circle cx="498" cy="74" r="20" fill="var(--zatsugaku)"/>
+          <text x="498" y="83" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">1</text>
           <line x1="365" y1="195" x2="470" y2="205" stroke="var(--zatsugaku)" stroke-width="2"/>
           <circle cx="365" cy="195" r="4" fill="var(--zatsugaku)"/>
-          <text x="478" y="200" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zatsugaku)">ふくらむ</text>
-          <text x="478" y="220" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">警戒・怖い</text>
+          <circle cx="498" cy="204" r="20" fill="var(--zatsugaku)"/>
+          <text x="498" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">2</text>
           <line x1="325" y1="320" x2="470" y2="335" stroke="var(--zatsugaku)" stroke-width="2"/>
           <circle cx="325" cy="320" r="4" fill="var(--zatsugaku)"/>
-          <text x="478" y="330" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zatsugaku)">体に巻きつける</text>
-          <text x="478" y="350" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">くつろいでいる</text>
+          <circle cx="498" cy="334" r="20" fill="var(--zatsugaku)"/>
+          <text x="498" y="343" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">3</text>
         </svg>
       </div>
+      <ol class="diagram-legend">
+        <li><strong>ピンと立てる</strong>: うれしい・こんにちは</li>
+        <li><strong>ふくらむ</strong>: 警戒・怖い</li>
+        <li><strong>体に巻きつける</strong>: くつろいでいる</li>
+      </ol>
 
       <div class="diag-aside">
         <p>🔍 ちょっと寄り道:生まれ持った気質という意味では、人にも生年月日から占う視点があります。気になった方は<a href="https://kokuyou-sensei.github.io/" target="_blank" rel="noopener">黒曜診断</a>を覗いてみてください。</p>

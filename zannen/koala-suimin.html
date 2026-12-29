@@ -23,8 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style-v2.css">
 <script defer src="../analytics.js"></script>
 <script defer src="../reading-time.js"></script>
 <script>
@@ -123,7 +123,7 @@
 
   <main data-pagefind-body class="tool-main" id="main-content">
     <article class="article-card article-card--zannen">
-      <img class="article-illustration" src="../images/zannen-koala-suimin.jpg" alt="ユーカリの木の枝にもたれて眠るコアラのイラスト" width="800" height="600">
+      <img class="article-illustration" src="../images/zannen-koala-suimin.jpg" srcset="../images/zannen-koala-suimin-s.webp 480w, ../images/zannen-koala-suimin.webp 800w" sizes="(max-width:759px) calc(100vw - 40px), 380px" alt="ユーカリの木の枝にもたれて眠るコアラのイラスト" width="800" height="600">
 
       <p class="article-lead">
         <span class="lead-ja">毒素入りで低栄養のユーカリを主食に選んでしまい、ほぼ一日中寝て省エネするしかなくなった「ざんねん」な生活設計。</span>
@@ -138,7 +138,7 @@
       </div>
 
       <div class="diagram-wrap" role="img" aria-label="コアラの省エネ睡眠を支える体のしくみを示した図解。脳は体重比で小さく省エネ仕様、消化器官はユーカリの解毒に大きなエネルギーを使う。">
-        <svg viewBox="0 0 640 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 522 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="270" cy="295" rx="100" ry="80" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <circle cx="185" cy="150" r="30" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
           <circle cx="280" cy="150" r="30" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
@@ -148,22 +148,27 @@
           <ellipse cx="232" cy="205" rx="16" ry="11" fill="var(--ink)"/>
           <circle cx="232" cy="163" r="18" fill="none" stroke="var(--zannen)" stroke-width="1.8" stroke-dasharray="4 3"/>
           <ellipse cx="270" cy="300" rx="42" ry="34" fill="none" stroke="var(--zannen)" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <text x="118" y="115" font-family="'Zen Maru Gothic', sans-serif" font-size="18" font-weight="700" fill="var(--ink-soft)" opacity="0.8">z</text>
-          <text x="138" y="93" font-family="'Zen Maru Gothic', sans-serif" font-size="24" font-weight="700" fill="var(--ink-soft)" opacity="0.8">Z</text>
+          <text x="118" y="115" font-family="'Noto Sans JP', sans-serif" font-size="18" font-weight="700" fill="var(--ink-soft)" opacity="0.8">z</text>
+          <text x="138" y="93" font-family="'Noto Sans JP', sans-serif" font-size="24" font-weight="700" fill="var(--ink-soft)" opacity="0.8">Z</text>
           <line x1="232" y1="163" x2="470" y2="75" stroke="var(--zannen)" stroke-width="2"/>
           <circle cx="232" cy="163" r="4" fill="var(--zannen)"/>
-          <text x="478" y="70" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zannen)">脳</text>
-          <text x="478" y="90" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">体重の約0.2%、省エネ仕様</text>
+          <circle cx="498" cy="74" r="20" fill="var(--zannen)"/>
+          <text x="498" y="83" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">1</text>
           <line x1="270" y1="300" x2="470" y2="220" stroke="var(--zannen)" stroke-width="2"/>
           <circle cx="270" cy="300" r="4" fill="var(--zannen)"/>
-          <text x="478" y="215" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zannen)">消化器官</text>
-          <text x="478" y="235" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">ユーカリの解毒に大きなエネルギー</text>
+          <circle cx="498" cy="219" r="20" fill="var(--zannen)"/>
+          <text x="498" y="228" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">2</text>
           <line x1="150" y1="95" x2="470" y2="340" stroke="var(--zannen)" stroke-width="2"/>
           <circle cx="150" cy="95" r="4" fill="var(--zannen)"/>
-          <text x="478" y="335" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--zannen)">睡眠</text>
-          <text x="478" y="355" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">1日18〜22時間で徹底省エネ</text>
+          <circle cx="498" cy="339" r="20" fill="var(--zannen)"/>
+          <text x="498" y="348" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">3</text>
         </svg>
       </div>
+      <ol class="diagram-legend">
+        <li><strong>脳</strong>: 体重の約0.2%、省エネ仕様</li>
+        <li><strong>消化器官</strong>: ユーカリの解毒に大きなエネルギー</li>
+        <li><strong>睡眠</strong>: 1日18〜22時間で徹底省エネ</li>
+      </ol>
 
       <div class="diag-aside">
         <p>🔍 ちょっと寄り道:動物の行動には理由があるように、人の性格にも傾向があります。気になった方は<a href="https://deskanimals114510-ai.github.io/personality-type-quiz/" target="_blank" rel="noopener">性格診断(MBTI)</a>も覗いてみてください。</p>

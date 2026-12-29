@@ -25,8 +25,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style-v2.css">
 <script defer src="analytics.js"></script>
 <script defer src="nenrei-taiju.js"></script>
 <script>
@@ -112,13 +112,12 @@
 <div id="app">
 
   <header class="hero hero-compact hero--split">
-    <img class="hero-illustration" src="images/journal-spread.jpg" alt="肉球のスタンプと押し花が飾られたノートのイラスト" width="600" height="400">
+    <img class="hero-illustration" src="images/journal-spread.jpg" srcset="images/journal-spread-s.webp 480w, images/journal-spread.webp 800w" sizes="(max-width:759px) 100vw, 414px" alt="肉球のスタンプと押し花が飾られたノートのイラスト" width="600" height="400">
     <div class="hero-text">
       <nav class="breadcrumb-nav" aria-label="パンくずリスト"><a class="back-link" href="index.html">← Tiny Wonders</a></nav>
       <h1><span class="grad-text">年齢・体重かんたん換算</span></h1>
       <p class="lead">
-        愛犬・愛猫の年齢や体重を、人間でいうとどのくらいか換算できます。<br>
-        <span class="lead-en">Convert your dog or cat's age and weight into human terms.</span>
+        愛犬・愛猫の年齢や体重を、人間でいうとどのくらいか換算できます。
       </p>
     </div>
   </header>
@@ -289,6 +288,7 @@
       </div>
     </div>
 
+    <p class="top-en" lang="en">Convert your dog or cat's age and weight into human terms.</p>
   </main>
 
   <footer class="site-footer">

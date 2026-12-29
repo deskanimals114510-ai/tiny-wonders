@@ -23,8 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%BE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style-v2.css">
 <script defer src="../analytics.js"></script>
 <script defer src="../reading-time.js"></script>
 <script>
@@ -123,14 +123,14 @@
 
   <main data-pagefind-body class="tool-main" id="main-content">
     <article class="article-card article-card--kurashi">
-      <img class="article-illustration" src="../images/kurashi-tori-tokucho.jpg" alt="止まり木を握るインコの足を大きくクローズアップした、前2本後ろ2本の対趾足がよく分かるイラスト" width="800" height="600">
+      <img class="article-illustration" src="../images/kurashi-tori-tokucho.jpg" srcset="../images/kurashi-tori-tokucho-s.webp 480w, ../images/kurashi-tori-tokucho.webp 800w" sizes="(max-width:759px) calc(100vw - 40px), 380px" alt="止まり木を握るインコの足を大きくクローズアップした、前2本後ろ2本の対趾足がよく分かるイラスト" width="800" height="600">
 
       <p class="article-lead">
         <span class="lead-ja">インコや文鳥の小さな体には、犬や猫とはまったく違う「しくみ」がいくつも詰まっています。枝を握りながら片足で食べ物を持てる足、年に何度も生え変わる羽、人には見えない光まで感じ取る目——それぞれの特徴を知っておくと、毎日のお世話で「なぜこれが大事なのか」が腑に落ちるようになります。</span>
       </p>
 
       <div class="diagram-wrap" role="img" aria-label="飼い鳥の体の特徴を示した図解。目は視野が約330度と広く紫外線も見える四色覚であること、羽は雛換羽と季節性換羽の2種類の生え変わりがあること、足は前2本・後ろ2本の対趾足で枝を握りながら食べ物を持てることを示す。">
-        <svg viewBox="0 0 640 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 522 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
           <line x1="110" y1="332" x2="340" y2="332" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
           <polygon points="292,268 352,296 344,314 286,286" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
           <ellipse cx="228" cy="252" rx="76" ry="54" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2"/>
@@ -144,18 +144,23 @@
           <path d="M244 330 L228 340 M244 330 L234 343 M244 330 L256 342 M244 330 L262 338" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
           <line x1="164" y1="176" x2="470" y2="65" stroke="var(--kurashi)" stroke-width="2"/>
           <circle cx="164" cy="176" r="4" fill="var(--kurashi)"/>
-          <text x="478" y="60" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--kurashi)">目</text>
-          <text x="478" y="80" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">視野は約330度、紫外線も見える四色覚</text>
+          <circle cx="498" cy="64" r="20" fill="var(--kurashi)"/>
+          <text x="498" y="73" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">1</text>
           <line x1="272" y1="238" x2="470" y2="175" stroke="var(--kurashi)" stroke-width="2"/>
           <circle cx="272" cy="238" r="4" fill="var(--kurashi)"/>
-          <text x="478" y="170" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--kurashi)">羽</text>
-          <text x="478" y="190" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">雛換羽と季節性換羽、2種類の生え変わり</text>
+          <circle cx="498" cy="174" r="20" fill="var(--kurashi)"/>
+          <text x="498" y="183" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">2</text>
           <line x1="244" y1="330" x2="470" y2="290" stroke="var(--kurashi)" stroke-width="2"/>
           <circle cx="244" cy="330" r="4" fill="var(--kurashi)"/>
-          <text x="478" y="285" font-family="'Zen Maru Gothic', sans-serif" font-size="17" font-weight="700" fill="var(--kurashi)">足</text>
-          <text x="478" y="305" font-family="'Zen Maru Gothic', sans-serif" font-size="13" fill="var(--ink-soft)">前2本・後ろ2本の「対趾足」</text>
+          <circle cx="498" cy="289" r="20" fill="var(--kurashi)"/>
+          <text x="498" y="298" text-anchor="middle" font-size="26" font-weight="700" fill="var(--surface)">3</text>
         </svg>
       </div>
+      <ol class="diagram-legend">
+        <li><strong>目</strong>: 視野は約330度、紫外線も見える四色覚</li>
+        <li><strong>羽</strong>: 雛換羽と季節性換羽、2種類の生え変わり</li>
+        <li><strong>足</strong>: 前2本・後ろ2本の「対趾足」</li>
+      </ol>
 
 
       <h2><span class="h2-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="16.2" rx="5" ry="4"/><ellipse cx="5.8" cy="9.2" rx="2" ry="2.6"/><ellipse cx="10.8" cy="6.3" rx="2" ry="2.6"/><ellipse cx="16.4" cy="7.2" rx="2" ry="2.6"/><ellipse cx="19.2" cy="12" rx="1.8" ry="2.3"/></svg></span>足指は前2本・後ろ2本:枝を握りながら「片手で食べる」対趾足</h2>
