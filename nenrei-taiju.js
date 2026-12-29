@@ -239,8 +239,11 @@
       e.preventDefault();
       var years = parseFloat(yearsInput.value) || 0;
       var months = parseFloat(monthsInput.value) || 0;
-      if (years < 0) years = 0;
-      if (months < 0) months = 0;
+      if (years < 0 || months < 0 || years + months === 0) {
+        resultBox.hidden = false;
+        resultBox.innerHTML = '<p class="result-note">年齢を入力してください。1歳になっていない場合は、「ヶ月」に1以上の数字を入れてください。</p>';
+        return;
+      }
       var ageYears = years + months / 12;
 
       var species = currentSpecies();

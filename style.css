@@ -457,6 +457,7 @@ body {
   justify-content: center;
   min-height: 480px; /* embed.js処理前のCLS対策(iframe差し替わり前の暫定高さ) */
 }
+.card-embed blockquote a { color: var(--accent-deep); }
 .card-embed iframe,
 .card-embed .instagram-media {
   max-width: 100% !important;
@@ -1380,6 +1381,12 @@ button:focus-visible {
   font-size: 0.98rem;
 }
 .lookup-table-details[open] summary { margin-bottom: 14px; }
+/* 列の多い早見表。スマホで1〜2文字ずつ縦に折れるのを防ぎ、枠の中で横に動かす(2026-12-29) */
+.lookup-table--wide { min-width: 680px; }
+.lookup-table--wide td:first-child { min-width: 118px; }
+.lookup-table--wide td:last-child { min-width: 150px; }
+.lookup-table--pref { min-width: 560px; }
+.lookup-table--pref td:nth-child(2) { white-space: nowrap; }
 .lookup-table--left th,
 .lookup-table--left td { text-align: left; }
 .lookup-table--left { min-width: 560px; }
@@ -1414,8 +1421,10 @@ button:focus-visible {
 .mitsudo-tile--q1 { background: color-mix(in srgb, var(--zatsugaku) 12%, var(--surface)); }
 .mitsudo-tile--q2 { background: color-mix(in srgb, var(--zatsugaku) 32%, var(--surface)); }
 .mitsudo-tile--q3 { background: color-mix(in srgb, var(--zatsugaku) 52%, var(--surface)); }
-.mitsudo-tile--q4 { background: color-mix(in srgb, var(--zatsugaku) 72%, var(--surface)); color: var(--surface); }
+.mitsudo-tile--q4 { background: color-mix(in srgb, var(--zatsugaku) 72%, var(--surface)); color: #120e09; }
 .mitsudo-tile--q5 { background: color-mix(in srgb, var(--zatsugaku) 92%, var(--surface)); color: var(--surface); }
+/* 幅の狭いスマホで県名が縦に折れて切れるのを防ぐ */
+@media (max-width: 400px) { .mitsudo-tile { font-size: 7px; padding: 0; line-height: 1.05; } }
 .mitsudo-legend {
   display: flex;
   align-items: center;

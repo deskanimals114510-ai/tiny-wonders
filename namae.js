@@ -83,6 +83,10 @@
     return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate();
   }
 
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+
   function renderNamaeLog() {
     var container = document.getElementById("namae-log");
     if (!container) return;
@@ -96,7 +100,7 @@
     var rows = sorted.map(function (entry) {
       return '<li class="record-log-row" data-index="' + log.indexOf(entry) + '">' +
         '<span class="record-log-date">' + entry.date + '</span>' +
-        '<span class="record-log-value">' + entry.name + ' → ' + entry.type + '</span>' +
+        '<span class="record-log-value">' + escapeHtml(entry.name) + ' → ' + entry.type + '</span>' +
         '<button type="button" class="record-log-delete" aria-label="この記録を削除">×</button>' +
         '</li>';
     });
@@ -144,7 +148,7 @@
       var pageUrl = "https://deskanimals114510-ai.github.io/tiny-wonders/namae-shindan.html";
 
       resultBox.innerHTML =
-        '<p class="result-sub">「' + name + '」の音から診断すると...</p>' +
+        '<p class="result-sub">「' + escapeHtml(name) + '」の音から診断すると...</p>' +
         '<p class="result-headline"><strong>' + type.name + '</strong></p>' +
         '<p class="result-note">' + type.desc + '<br><span class="tagline-en">' + type.descEn + '</span></p>' +
         '<p class="result-note">※音の響きから連想する遊び感覚の簡易診断です。実際の性格には個体差があります。</p>' +
