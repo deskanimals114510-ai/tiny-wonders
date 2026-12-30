@@ -75,7 +75,7 @@
   }
 
   function saveNamaeLog(log) {
-    try { localStorage.setItem(NAMAE_LOG_KEY, JSON.stringify(log)); } catch (e) {}
+    try { localStorage.setItem(NAMAE_LOG_KEY, JSON.stringify(log)); return true; } catch (e) { return false; }
   }
 
   function todayLabel() {
@@ -163,10 +163,10 @@
           var log = loadNamaeLog();
           log.push({ date: todayLabel(), ts: Date.now(), name: name, type: type.name });
           if (log.length > NAMAE_LOG_MAX) log = log.slice(log.length - NAMAE_LOG_MAX);
-          saveNamaeLog(log);
+          var saved = saveNamaeLog(log);
           renderNamaeLog();
           saveBtn.disabled = true;
-          saveBtn.textContent = "ログに記録しました";
+          saveBtn.textContent = saved ? "ログに記録しました" : "この端末の設定では記録できません";
         });
       }
     });

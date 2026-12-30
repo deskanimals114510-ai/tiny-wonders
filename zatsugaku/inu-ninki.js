@@ -9,7 +9,7 @@
     var chartEl = document.getElementById("ninki-dachs-chart");
     if (chartEl) {
       var years = data.years, values = data.dachshund;
-      var W = 600, H = 220, padL = 46, padR = 12, padT = 14, padB = 26;
+      var W = chartEl.clientWidth && chartEl.clientWidth < 480 ? 340 : 600, H = 220, padL = 46, padR = 20, padT = 24, padB = 26;
       var plotW = W - padL - padR, plotH = H - padT - padB;
       var maxV = 180000;
 

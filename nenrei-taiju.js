@@ -99,7 +99,8 @@
 
   function weightConditionNote(currentWeight, standardWeight) {
     if (!standardWeight || standardWeight <= 0) return null;
-    var diffRatio = (currentWeight - standardWeight) / standardWeight;
+    // 小数の誤差で、ちょうど15%が範囲内に入るのを防ぐ
+    var diffRatio = Math.round((currentWeight - standardWeight) / standardWeight * 1e6) / 1e6;
     if (diffRatio >= 0.15) return "over";
     if (diffRatio <= -0.15) return "under";
     return "normal";
@@ -289,13 +290,16 @@
   }
 
   function saveWeightLog(log) {
-    try { localStorage.setItem(WEIGHT_LOG_KEY, JSON.stringify(log)); } catch (e) {}
+    try { localStorage.setItem(WEIGHT_LOG_KEY, JSON.stringify(log)); return true; } catch (e) { return false; }
   }
 
   function todayLabel() {
     var d = new Date();
     return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate();
   }
+
+  // 小数2けたまで。末尾の0は1けた分だけ残す(4.50→4.5、4.00→4.0)
+  function fmtKg(kg) { return kg.toFixed(2).replace(/0$/, ""); }
 
   function renderWeightLog() {
     var container = document.getElementById("weight-log");
@@ -310,14 +314,14 @@
     var rows = sorted.map(function (entry, i) {
       var diffText = "";
       if (i < sorted.length - 1) {
-        var diff = entry.kg - sorted[i + 1].kg;
+        var diff = Math.round((entry.kg - sorted[i + 1].kg) * 100) / 100;
         if (Math.abs(diff) >= 0.01) {
-          diffText = '<span class="record-log-diff">(' + (diff > 0 ? "+" : "") + diff.toFixed(1) + "kg)</span>";
+          diffText = '<span class="record-log-diff">(' + (diff > 0 ? "+" : "") + fmtKg(diff) + "kg)</span>";
         }
       }
       return '<li class="record-log-row" data-index="' + log.indexOf(entry) + '">' +
         '<span class="record-log-date">' + entry.date + '</span>' +
-        '<span class="record-log-value">' + entry.kg.toFixed(1) + 'kg ' + diffText + '</span>' +
+        '<span class="record-log-value">' + fmtKg(entry.kg) + 'kg ' + diffText + '</span>' +
         '<button type="button" class="record-log-delete" aria-label="この記録を削除">×</button>' +
         '</li>';
     });
@@ -410,10 +414,10 @@
           var log = loadWeightLog();
           log.push({ date: todayLabel(), ts: Date.now(), kg: currentKg });
           if (log.length > WEIGHT_LOG_MAX) log = log.slice(log.length - WEIGHT_LOG_MAX);
-          saveWeightLog(log);
+          var saved = saveWeightLog(log);
           renderWeightLog();
           saveBtn.disabled = true;
-          saveBtn.textContent = "ノートに記録しました";
+          saveBtn.textContent = saved ? "ノートに記録しました" : "この端末の設定では記録できません";
         });
       }
     });

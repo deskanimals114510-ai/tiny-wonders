@@ -1461,8 +1461,9 @@ button:focus-visible {
 .mitsudo-tile--q3 { background: color-mix(in srgb, var(--zatsugaku) 52%, var(--surface)); }
 .mitsudo-tile--q4 { background: color-mix(in srgb, var(--zatsugaku) 72%, var(--surface)); color: #120e09; }
 .mitsudo-tile--q5 { background: color-mix(in srgb, var(--zatsugaku) 92%, var(--surface)); color: var(--surface); }
-/* 幅の狭いスマホで県名が縦に折れて切れるのを防ぐ */
-@media (max-width: 400px) { .mitsudo-tile { font-size: 7px; padding: 0; line-height: 1.05; } }
+/* 県名は2文字ずつ折り返して、スマホでも読める大きさにする */
+.mitsudo-tile { font-size: clamp(7.5px, 2.55vw, 11px); padding: 0; line-height: 1.05; word-break: break-all; }
+@media print { .mitsudo-tile, .mitsudo-legend *, .mitsudo-bar-track, .mitsudo-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 .mitsudo-legend {
   display: flex;
   align-items: center;
@@ -1627,7 +1628,7 @@ ul.checklist strong, ul.checklist--danger strong { color: var(--ink); }
 }
 .trend-chart-label {
   fill: var(--ink-soft);
-  font-size: 11px;
+  font-size: 14px;
   font-family: inherit;
 }
 .trend-chart-area {
@@ -1644,8 +1645,11 @@ ul.checklist strong, ul.checklist--danger strong { color: var(--ink); }
   fill: var(--accent-deep);
 }
 .trend-chart-peak-label {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
   fill: var(--accent-deep);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   font-family: inherit;
 }

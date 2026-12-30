@@ -122,7 +122,7 @@
 
     <div class="quiz-card">
       <p class="quiz-progress" id="quiz-progress">問題 1 / 8</p>
-      <p class="quiz-question" id="quiz-question">読み込み中...</p>
+      <p class="quiz-question" id="quiz-question" tabindex="-1">読み込み中...</p>
 
       <div class="quiz-choice-row" id="quiz-choices">
         <button type="button" class="quiz-choice" data-answer="true">○ 正しい</button>
@@ -130,7 +130,7 @@
       </div>
 
       <div class="quiz-feedback" id="quiz-feedback" hidden aria-live="polite">
-        <p class="quiz-feedback-headline" id="quiz-feedback-headline"></p>
+        <p class="quiz-feedback-headline" id="quiz-feedback-headline" tabindex="-1"></p>
         <p class="result-note" id="quiz-feedback-explain"></p>
         <a class="link-btn-secondary" id="quiz-feedback-link" href="#">この記事をくわしく読む →</a>
         <button type="button" class="link-btn tool-submit" id="quiz-next">次の問題へ</button>
@@ -138,7 +138,7 @@
     </div>
 
     <div class="result-box" id="quiz-result" hidden>
-      <p class="result-headline" id="quiz-score-headline"></p>
+      <p class="result-headline" id="quiz-score-headline" tabindex="-1"></p>
       <p class="result-note" id="quiz-streak-note"></p>
       <p class="result-note">問題は日替わりで変わります。また明日挑戦してみてください。</p>
       <button type="button" class="link-btn-secondary" id="quiz-retry">もう一度挑戦する</button>

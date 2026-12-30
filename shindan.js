@@ -142,6 +142,13 @@
     return best;
   }
 
+  // 特徴(profile)が全く同じ種類は点が必ず並び、先の1つしか選ばれないため、一緒に見せる
+  function sameProfile(match, breeds) {
+    return breeds.filter(function (b) {
+      return b !== match && b.profile.join() === match.profile.join();
+    });
+  }
+
   var SHINDAN_LOG_KEY = "tinywonders-shindan-log";
   var SHINDAN_LOG_MAX = 20;
 
@@ -153,7 +160,7 @@
   }
 
   function saveShindanLog(log) {
-    try { localStorage.setItem(SHINDAN_LOG_KEY, JSON.stringify(log)); } catch (e) {}
+    try { localStorage.setItem(SHINDAN_LOG_KEY, JSON.stringify(log)); return true; } catch (e) { return false; }
   }
 
   function todayLabel() {
@@ -205,6 +212,9 @@
         '<p class="result-sub">あなたと相性が良いのは...</p>' +
         '<p class="result-headline"><strong>' + match.name + '</strong></p>' +
         '<p class="result-note">' + match.desc + '</p>' +
+        sameProfile(match, breeds).map(function (b) {
+          return '<p class="result-note"><strong>同じくらい相性が良い: ' + b.name + '</strong><br>' + b.desc + '</p>';
+        }).join("") +
         '<p class="result-note">※簡易的な相性の目安です。実際の性格には個体差があります。</p>' +
         '<button type="button" class="link-btn-secondary record-log-save">この結果をログに残す</button>' +
         buildShareRow(shareText, pageUrl);
@@ -218,10 +228,10 @@
           var log = loadShindanLog();
           log.push({ date: todayLabel(), ts: Date.now(), species: species, breed: match.name });
           if (log.length > SHINDAN_LOG_MAX) log = log.slice(log.length - SHINDAN_LOG_MAX);
-          saveShindanLog(log);
+          var saved = saveShindanLog(log);
           renderShindanLog();
           saveBtn.disabled = true;
-          saveBtn.textContent = "ログに記録しました";
+          saveBtn.textContent = saved ? "ログに記録しました" : "この端末の設定では記録できません";
         });
       }
     });

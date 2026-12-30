@@ -24,6 +24,9 @@
             mod.init();
             return mod;
           });
+        }).catch(function (e) {
+          pagefindPromise = null; // 次の入力でもう一度読み込む
+          throw e;
         });
       }
       return pagefindPromise;
@@ -32,13 +35,14 @@
     var debounceTimer = null;
     var requestId = 0;
 
-    function renderResults(results) {
+    function renderResults(results, myId) {
       if (!results.length) {
         resultsEl.innerHTML = '<p class="site-search-empty">一致する記事が見つかりませんでした。</p>';
         resultsEl.hidden = false;
         return;
       }
-      Promise.all(results.slice(0, 8).map(function (r) { return r.data(); })).then(function (items) {
+      return Promise.all(results.slice(0, 8).map(function (r) { return r.data(); })).then(function (items) {
+        if (myId !== requestId) return;
         resultsEl.innerHTML = items.map(function (item) {
           var title = (item.meta && item.meta.title) || item.url;
           return '<a class="site-search-result" href="' + item.url + '">' +
@@ -56,7 +60,7 @@
         .then(function (pagefind) { return pagefind.search(query); })
         .then(function (res) {
           if (myId !== requestId) return;
-          renderResults(res.results);
+          return renderResults(res.results, myId);
         })
         .catch(function () {
           if (myId !== requestId) return;
@@ -78,12 +82,14 @@
     });
 
     input.addEventListener("focus", function () {
-      loadPagefind();
+      loadPagefind().catch(function () {});
       if (input.value.trim() && resultsEl.innerHTML) resultsEl.hidden = false;
     });
 
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".site-search")) {
+        clearTimeout(debounceTimer);
+        requestId++;
         resultsEl.hidden = true;
       }
     });

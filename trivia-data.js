@@ -30,7 +30,7 @@ window.TW_TRIVIA = [
   { category: "zannen", title: "犬はなぜうんちの前にぐるぐる回るの?", teaser: "実は方角にまでこだわっていた、という笑ってしまう研究結果があります。", path: "zannen/inu-guruguru.html" },
   { category: "zannen", title: "猫はなぜ明らかに小さすぎる箱に入りたがるの?", teaser: "「もし入れるなら、座る」猫の宿命と、テープの四角にも反応する不思議。", path: "zannen/neko-hako.html" },
   { category: "zannen", title: "猫の「高所は平気」は実は危険信号?", teaser: "驚異の立ち直り反射と、「中くらいの高さが一番危ない」というふしぎな事実。", path: "zannen/neko-rakka.html" },
-  { category: "zannen", title: "パンダはなぜ1日14時間も食べ続けるの?", teaser: "クマ科なのに笹しか消化できない、という体を張った「ざんねん」設計。", path: "zannen/panda-taberu.html" },
+  { category: "zannen", title: "パンダはなぜ1日14時間も食べ続けるの?", teaser: "クマ科なのに主食の笹をうまく消化できない、という体を張った「ざんねん」設計。", path: "zannen/panda-taberu.html" },
   { category: "zannen", title: "犬はなぜ草を食べるの?", teaser: "消化に良いわけでもないのに、なぜかむしゃむしゃ。理由はまだはっきりしていません。", path: "zannen/inu-kusa.html" },
   { category: "zannen", title: "コアラはなぜ1日20時間も眠り続けるの?", teaser: "低栄養で毒素まで含むユーカリのせいで、寝るしかなくなった省エネ生活。", path: "zannen/koala-suimin.html" },
   { category: "zannen", title: "フクロウはなぜ首が270度も回るの?", teaser: "目玉が固定されて動かせないという弱点を、頸椎14個と特殊な血管システムで力技カバー。", path: "zannen/fukurou.html" },

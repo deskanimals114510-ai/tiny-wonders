@@ -33,16 +33,16 @@
     {
       statement: "猫は生まれて1年で、人間でいう18歳相当まで成長する。",
       answer: true,
-      explain: "猫の年齢換算は1年目だけ特別で、1歳でおよそ18歳相当。2年目以降は1年ごとに4歳ずつ加算されます。",
+      explain: "猫の年齢換算は1年目だけ特別で、1歳でおよそ18歳相当。2歳でおよそ24歳、3歳からは1年ごとに約4歳ずつ加算されます。",
       link: "zatsugaku/neko-nenrei.html",
-      title: "猫の年齢換算はなぜ1年目だけ18歳?"
+      title: "猫の年齢換算、1年目だけ「18歳」なのはなぜ?"
     },
     {
       statement: "犬は人間よりもゆっくり年をとる。",
       answer: false,
       explain: "実際は逆で、犬は人間よりずっと早いペースで年をとります。",
       link: "zatsugaku/inu-roka.html",
-      title: "犬はなぜ早く年をとる?"
+      title: "犬はなぜ人間より早く年をとるの?"
     },
     {
       statement: "コアラは1日20時間以上眠って過ごす。",
@@ -56,21 +56,21 @@
       answer: true,
       explain: "パンダは笹を主食にしていますが、消化器官は肉食動物に近いままで、笹の栄養を十分に消化しきれていません。",
       link: "zannen/panda-taberu.html",
-      title: "パンダの「ざんねん」な食事事情"
+      title: "パンダはなぜ1日14時間も食べ続けるの?"
     },
     {
       statement: "犬が排泄前にぐるぐる回るのは、地球の磁場を感知しているという説がある。",
       answer: true,
       explain: "犬が体の向きをそろえて排泄するという実測データがあり、地磁気を感知している可能性が研究で指摘されています。",
       link: "zannen/inu-guruguru.html",
-      title: "犬の排泄前ぐるぐるの謎"
+      title: "犬はなぜうんちの前にぐるぐる回るの?"
     },
     {
       statement: "猫が高い場所から落ちるほど、必ず大怪我をしやすくなる。",
       answer: false,
-      explain: "「高所落下症候群」と呼ばれる逆説的な現象があり、一定以上の高さでは体勢を立て直す時間ができ、かえって軽傷で済むことがあります。",
+      explain: "「高所落下症候群」と呼ばれる逆説的な現象があり、7階あたりを超えると、重症度が下がる傾向が報告されています。ただし、高い所が安全という意味ではありません。",
       link: "zannen/neko-rakka.html",
-      title: "猫の高所落下症候群という逆説"
+      title: "猫の「高所は平気」は実は危険信号?"
     },
     {
       statement: "犬が草を食べる理由は、科学的にはまだ完全には解明されていない。",
@@ -138,7 +138,7 @@
     {
       statement: "冬眠中の動物は、気温が暖かくなっただけで目を覚ます。",
       answer: false,
-      explain: "気温だけでなく日照時間や体内時計(概日リズム)も重なって働き、目覚めのタイミングを決めています。",
+      explain: "気温だけでなく日照時間や約1年周期の体内時計(概年リズム)も重なって働き、目覚めのタイミングを決めています。",
       link: "zatsugaku/toumin.html",
       title: "冬眠する動物はなぜ春に目を覚ますの?"
     },
@@ -187,7 +187,7 @@
     {
       statement: "野生のキリンは、動物園のキリンよりも長く横になって眠る。",
       answer: false,
-      explain: "実際は逆で、野生のキリンが横になって眠る時間は一晩でわずか8.6分ほど。動物園のキリンの方がずっと長く(約4.6時間)眠ります。",
+      explain: "実際は逆で、野生のキリンが横になって眠る時間は一晩でわずか8.6分ほど。動物園のキリンの睡眠は、1日合計で約4.6時間です。",
       link: "zannen/kirin.html",
       title: "キリンはなぜ横になってほとんど眠らないの?"
     },
@@ -403,12 +403,15 @@
       feedbackLinkEl.textContent = "「" + q.title + "」を読む →";
       choicesEl.hidden = true;
       feedbackEl.hidden = false;
+      // 押したボタンが消えるので、選択位置を正誤の見出しへ移す(読み上げでも伝わる)
+      feedbackHeadlineEl.focus();
     }
 
     function finishQuiz() {
       quizCard.hidden = true;
+      var prevBest = loadStats().bestScore || 0;
       var stats = recordResult(score, questions.length);
-      var isBest = score === stats.bestScore && score > 0;
+      var isBest = score > prevBest;
       var text = "動物雑学○×クイズで" + questions.length + "問中" + score + "問正解でした!" +
         (stats.streak > 1 ? "(連続" + stats.streak + "日挑戦中)" : "") + " | Tiny Wonders";
       var url = "https://deskanimals114510-ai.github.io/tiny-wonders/zatsugaku-quiz.html";
@@ -421,6 +424,7 @@
       }
       shareContainer.innerHTML = buildShareRow(text, url);
       resultBox.hidden = false;
+      scoreHeadlineEl.focus({ preventScroll: true });
       resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       if (window.TWTrack) window.TWTrack("tool_complete", { tool_name: "zatsugaku_quiz", score: score, total: questions.length });
     }
@@ -437,6 +441,7 @@
         finishQuiz();
       } else {
         renderQuestion();
+        questionEl.focus();
       }
     });
 
@@ -446,6 +451,7 @@
       quizCard.hidden = false;
       resultBox.hidden = true;
       renderQuestion();
+      questionEl.focus();
     });
 
     renderQuestion();

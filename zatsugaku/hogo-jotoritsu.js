@@ -9,7 +9,7 @@
     var chartEl = document.getElementById("joto-trend-chart");
     if (chartEl) {
       var years = data.years, values = data.totalRate;
-      var W = 600, H = 220, padL = 40, padR = 12, padT = 14, padB = 26;
+      var W = chartEl.clientWidth && chartEl.clientWidth < 480 ? 340 : 600, H = 220, padL = 46, padR = 20, padT = 24, padB = 26;
       var plotW = W - padL - padR, plotH = H - padT - padB;
       var maxV = 100;
 
@@ -34,8 +34,9 @@
         return '<text class="trend-chart-label" x="' + xAt(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + yr + '</text>';
       }).join("");
 
-      var firstMark = '<circle class="trend-chart-peak" cx="' + xAt(0) + '" cy="' + yAt(values[0]) + '" r="4"/>' +
-        '<text class="trend-chart-peak-label" x="' + xAt(0) + '" y="' + (yAt(values[0]) - 10) + '" text-anchor="start">2004年度 ' + values[0].toFixed(1) + '%</text>';
+      var firstMark = '<line class="trend-chart-axis" x1="' + xAt(0) + '" y1="' + yAt(values[0]) + '" x2="' + xAt(0) + '" y2="' + (yAt(values[0]) - 38) + '"/>' +
+        '<circle class="trend-chart-peak" cx="' + xAt(0) + '" cy="' + yAt(values[0]) + '" r="4"/>' +
+        '<text class="trend-chart-peak-label" x="' + xAt(0) + '" y="' + (yAt(values[0]) - 42) + '" text-anchor="start">2004年度 ' + values[0].toFixed(1) + '%</text>';
 
       var lastIdx = values.length - 1;
       var lastMark = '<circle class="trend-chart-peak" cx="' + xAt(lastIdx) + '" cy="' + yAt(values[lastIdx]) + '" r="4"/>' +
