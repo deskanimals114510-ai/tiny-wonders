@@ -34,7 +34,7 @@ window.TW_TRIVIA = [
   { category: "zannen", title: "犬はなぜ草を食べるの?", teaser: "消化に良いわけでもないのに、なぜかむしゃむしゃ。理由はまだはっきりしていません。", path: "zannen/inu-kusa.html" },
   { category: "zannen", title: "コアラはなぜ1日20時間も眠り続けるの?", teaser: "低栄養で毒素まで含むユーカリのせいで、寝るしかなくなった省エネ生活。", path: "zannen/koala-suimin.html" },
   { category: "zannen", title: "フクロウはなぜ首が270度も回るの?", teaser: "目玉が固定されて動かせないという弱点を、頸椎14個と特殊な血管システムで力技カバー。", path: "zannen/fukurou.html" },
-  { category: "zannen", title: "ラッコはなぜ大量に食べ続けなければならないの?", teaser: "皮下脂肪を持たない体を、毛皮の空気層と体重の2〜3割の食事量で力技カバー。", path: "zannen/rakko.html" },
+  { category: "zannen", title: "ラッコはなぜ大量に食べ続けなければならないの?", teaser: "皮下脂肪を持たない体を、毛皮の空気層と体重のおよそ4分の1の食事量で力技カバー。", path: "zannen/rakko.html" },
   { category: "zannen", title: "ナマケモノはなぜ命がけで週に1回しかトイレに行かないの?", teaser: "週1回のトイレに全エネルギーの約8%を注ぎ込む、命がけの「ざんねん」な排泄事情。", path: "zannen/namakemono.html" },
   { category: "zannen", title: "キリンはなぜ横になってほとんど眠らないの?", teaser: "野生では横になって眠る時間が一晩わずか8.6分、長すぎる首と脚が招いた「ざんねん」な睡眠事情。", path: "zannen/kirin.html" },
   { category: "zannen", title: "タコはなぜ泳ぐと心臓が1つ止まってしまうの?", teaser: "3つある心臓のうち全身担当の1つが、泳ぐと止まってしまう「ざんねん」な体の仕組み。", path: "zannen/tako.html" },
