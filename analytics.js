@@ -55,6 +55,29 @@
     }
   }, true);
 
+  // Amazonリンクが画面に半分以上、1秒続けて見えたら、リンクごとに1ページ1回だけ数える。
+  // クリックが少ない時に「見えていない」のか「見えたが押されない」のかを分けるため。
+  if ('IntersectionObserver' in window) {
+    const timers = new Map();
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        const a = en.target;
+        clearTimeout(timers.get(a));
+        if (!en.isIntersecting) return;
+        timers.set(a, setTimeout(function () {
+          if (document.visibilityState !== 'visible') return;
+          io.unobserve(a);
+          window.gtag('event', 'amazon_view', {
+            link_url: a.href,
+            link_text: (a.textContent || '').trim().slice(0, 100),
+            page_path: location.pathname
+          });
+        }, 1000));
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('a[href*="//www.amazon.co.jp/"]').forEach(function (a) { io.observe(a); });
+  }
+
   // 換算ツール・診断ツールのページから呼び出す共通ヘルパー(tool_start/tool_complete)。
   window.TWTrack = function (eventName, params) {
     if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
